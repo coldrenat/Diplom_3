@@ -2,12 +2,17 @@ package praktikum;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
+import org.junit.After;
 import org.junit.Test;
-import praktikum.pageobject.LoginPage;
+// Добавь правильный пакет — посмотри, где лежат твои Page Object классы:
 import praktikum.pageobject.RegisterPage;
+import praktikum.pageobject.LoginPage;
+
 import static org.junit.Assert.assertTrue;
 
 public class RegistrationTest extends BaseTest {
+
+    private String token;
 
     @Test
     @DisplayName("Успешная регистрация")
@@ -25,21 +30,33 @@ public class RegistrationTest extends BaseTest {
         assertTrue("После успешной регистрации должна открыться страница входа",
                 loginPage.isLoginPageDisplayed());
 
-        String token = UserApiHelper.loginUser(email, password);
-        if (token != null) {
-            UserApiHelper.deleteUser(token);
-        }
+        token = UserApiHelper.loginUser(email, password);
     }
 
     @Test
-    @DisplayName("Ошибка при регистрации с коротким паролем")
-    @Description("Проверяет, что при вводе пароля менее 6 символов появляется ошибка 'Некорректный пароль'")
-    public void testRegistrationWithShortPassword() {
+    @DisplayName("Ошибка регистрации с коротким паролем")
+    @Description("Проверяет, что при регистрации с паролем менее 6 символов отображается ошибка")
+    public void testRegistrationWithShortPassword() throws Exception {
+        String email = "test_" + System.currentTimeMillis() + "@yandex.ru";
+        String password = "12345";
+        String name = "Тестовый";
+
         RegisterPage registerPage = new RegisterPage(driver);
         registerPage.open();
-        registerPage.register("Тестовый", "short_" + System.currentTimeMillis() + "@yandex.ru", "12345");
+        registerPage.register(name, email, password);
 
-        assertTrue("Должна появиться ошибка 'Некорректный пароль'",
+        assertTrue("Должна отображаться ошибка о некорректном пароле",
                 registerPage.isPasswordErrorDisplayed());
+    }
+
+    @After
+    public void tearDown() {
+        if (token != null) {
+            try {
+                UserApiHelper.deleteUser(token);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
     }
 }
