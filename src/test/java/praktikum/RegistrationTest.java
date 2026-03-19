@@ -4,7 +4,7 @@ import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
 import org.junit.After;
 import org.junit.Test;
-// Добавь правильный пакет — посмотри, где лежат твои Page Object классы:
+import praktikum.api.UserApiHelper;
 import praktikum.pageobject.RegisterPage;
 import praktikum.pageobject.LoginPage;
 

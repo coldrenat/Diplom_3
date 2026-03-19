@@ -1,9 +1,10 @@
-package praktikum;
+package praktikum.api;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import io.qameta.allure.Step;
+import praktikum.User;
 
 import java.io.*;
 import java.net.HttpURLConnection;

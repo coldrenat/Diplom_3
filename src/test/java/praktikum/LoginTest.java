@@ -5,6 +5,7 @@ import io.qameta.allure.junit4.DisplayName;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+import praktikum.api.UserApiHelper;
 import praktikum.pageobject.*;
 import static org.junit.Assert.assertTrue;
 
